@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Neutech Calculator</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = { darkMode: 'class' }
+  </script>
+  <style>
+    :root {
+      --brand: #7c5cff;
+      --brand-2: #27d3a1;
+    }
+    .btn {
+      transition: all 0.2s ease-in-out;
+      transform: scale(1);
+    }
+    .btn:hover {
+      transform: scale(1.1);
+      box-shadow: 0 0 15px rgba(124,92,255,0.6);
+    }
+    .glow {
+      text-shadow: 0 0 8px rgba(124,92,255,0.7), 0 0 12px rgba(39,211,161,0.7);
+    }
+  </style>
+</head>
+<body class="min-h-screen flex items-center justify-center bg-gradient-to-br from-gray-100 to-white dark:from-[#0b1020] dark:via-[#121831] dark:to-[#1e2640] transition-colors duration-500">
+  <div class="w-[420px] bg-white dark:bg-[#121831] text-gray-900 dark:text-gray-100 shadow-2xl rounded-3xl overflow-hidden border border-gray-200 dark:border-white/10 animate-fadeIn">
+
+    <!-- Header -->
+    <div class="flex items-center justify-between px-6 py-4 bg-gradient-to-r from-[var(--brand)] to-[var(--brand-2)] text-white">
+      <h1 class="text-2xl font-bold">Neutech Calculator</h1>
+      <div class="flex items-center gap-3">
+        <button onclick="toggleTheme()" id="themeToggle" class="text-xl">🌗</button>
+        <button onclick="startListening()" class="bg-white/20 px-3 py-1.5 rounded-full text-sm hover:bg-white/30">🎤</button>
+      </div>
+    </div>
+
+    <!-- Display -->
+    <div class="bg-black/70 rounded-xl m-4 p-6 text-right shadow-inner border border-white/20 overflow-x-auto relative">
+      <div id="input" class="text-xl text-gray-400 glow min-h-[30px] whitespace-nowrap">0</div>
+      <div id="result" class="text-5xl font-extrabold glow min-h-[50px] leading-snug"></div>
+    </div>
+
+    <!-- Scientific Buttons -->
+    <div class="grid grid-cols-5 gap-3 px-4 pb-2">
+      <button onclick="append('Math.sin(')" class="btn bg-gray-200 dark:bg-[#1c2236] py-2 rounded-lg text-sm">sin</button>
+      <button onclick="append('Math.cos(')" class="btn bg-gray-200 dark:bg-[#1c2236] py-2 rounded-lg text-sm">cos</button>
+      <button onclick="append('Math.tan(')" class="btn bg-gray-200 dark:bg-[#1c2236] py-2 rounded-lg text-sm">tan</button>
+      <button onclick="append('Math.log(')" class="btn bg-gray-200 dark:bg-[#1c2236] py-2 rounded-lg text-sm">log</button>
+      <button onclick="append('Math.sqrt(')" class="btn bg-gray-200 dark:bg-[#1c2236] py-2 rounded-lg text-sm">√</button>
+
+      <button onclick="append('Math.PI')" class="btn bg-gray-200 dark:bg-[#1c2236] py-2 rounded-lg text-sm">π</button>
+      <button onclick="append('Math.E')" class="btn bg-gray-200 dark:bg-[#1c2236] py-2 rounded-lg text-sm">e</button>
+      <button onclick="append('**2')" class="btn bg-gray-200 dark:bg-[#1c2236] py-2 rounded-lg text-sm">x²</button>
+      <button onclick="append('**')" class="btn bg-gray-200 dark:bg-[#1c2236] py-2 rounded-lg text-sm">xʸ</button>
+      <button onclick="append('%')" class="btn bg-gray-200 dark:bg-[#1c2236] py-2 rounded-lg text-sm">%</button>
+    </div>
+
+    <!-- Normal Buttons -->
+    <div class="grid grid-cols-4 gap-3 p-4">
+      <button onclick="clearCalc()" class="col-span-2 btn bg-gradient-to-r from-[var(--brand)] to-[var(--brand-2)] text-white py-3 rounded-xl font-bold">C</button>
+      <button onclick="deleteChar()" class="btn bg-gradient-to-r from-red-500 to-red-700 text-white py-3 rounded-xl font-bold">⌫</button>
+      <button onclick="append('/')" class="btn bg-gradient-to-r from-[var(--brand-2)] to-[var(--brand)] text-white py-3 rounded-xl font-bold">÷</button>
+
+      <button onclick="append('7')" class="btn bg-gray-200 dark:bg-[#1c2236] py-3 rounded-xl font-semibold">7</button>
+      <button onclick="append('8')" class="btn bg-gray-200 dark:bg-[#1c2236] py-3 rounded-xl font-semibold">8</button>
+      <button onclick="append('9')" class="btn bg-gray-200 dark:bg-[#1c2236] py-3 rounded-xl font-semibold">9</button>
+      <button onclick="append('*')" class="btn bg-gradient-to-r from-[var(--brand-2)] to-[var(--brand)] text-white py-3 rounded-xl font-bold">×</button>
+
+      <button onclick="append('4')" class="btn bg-gray-200 dark:bg-[#1c2236] py-3 rounded-xl font-semibold">4</button>
+      <button onclick="append('5')" class="btn bg-gray-200 dark:bg-[#1c2236] py-3 rounded-xl font-semibold">5</button>
+      <button onclick="append('6')" class="btn bg-gray-200 dark:bg-[#1c2236] py-3 rounded-xl font-semibold">6</button>
+      <button onclick="append('-')" class="btn bg-gradient-to-r from-[var(--brand-2)] to-[var(--brand)] text-white py-3 rounded-xl font-bold">−</button>
+
+      <button onclick="append('1')" class="btn bg-gray-200 dark:bg-[#1c2236] py-3 rounded-xl font-semibold">1</button>
+      <button onclick="append('2')" class="btn bg-gray-200 dark:bg-[#1c2236] py-3 rounded-xl font-semibold">2</button>
+      <button onclick="append('3')" class="btn bg-gray-200 dark:bg-[#1c2236] py-3 rounded-xl font-semibold">3</button>
+      <button onclick="append('+')" class="btn bg-gradient-to-r from-[var(--brand-2)] to-[var(--brand)] text-white py-3 rounded-xl font-bold">+</button>
+
+      <button onclick="append('0')" class="btn bg-gray-200 dark:bg-[#1c2236] py-3 rounded-xl font-semibold">0</button>
+      <button onclick="append('.')" class="btn bg-gray-200 dark:bg-[#1c2236] py-3 rounded-xl font-semibold">.</button>
+      <button onclick="calculate()" class="col-span-2 btn bg-gradient-to-r from-[var(--brand)] to-[var(--brand-2)] text-white py-3 rounded-xl font-extrabold">=</button>
+    </div>
+  </div>
+
+  <script>
+    const inputEl = document.getElementById('input');
+    const resultEl = document.getElementById('result');
+
+    // Calculator functions
+    function append(value) {
+      if (inputEl.innerText === '0') inputEl.innerText = '';
+      inputEl.innerText += value;
+    }
+    function clearCalc() {
+      inputEl.innerText = '0';
+      resultEl.innerText = '';
+    }
+    function deleteChar() {
+      inputEl.innerText = inputEl.innerText.slice(0, -1) || '0';
+    }
+    function calculate() {
+      try {
+        let expression = inputEl.innerText;
+
+        // Auto-close unbalanced parentheses
+        const open = (expression.match(/\(/g) || []).length;
+        const close = (expression.match(/\)/g) || []).length;
+        if (open > close) {
+          expression += ')'.repeat(open - close);
+        }
+
+        let result = eval(expression);
+
+        // Round result properly
+        if (typeof result === "number" && !Number.isInteger(result)) {
+          result = parseFloat(result.toFixed(4));
+        }
+
+        resultEl.innerText = result;
+        speakResult(result);
+      } catch {
+        resultEl.innerText = 'Error';
+      }
+    }
+
+    // Voice recognition
+    function startListening() {
+      const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SpeechRecognition) {
+        alert("Your browser does not support voice recognition");
+        return;
+      }
+      const recognition = new SpeechRecognition();
+      recognition.lang = 'en-US';
+      recognition.start();
+      recognition.onresult = (event) => {
+        let transcript = event.results[0][0].transcript.toLowerCase();
+        transcript = transcript.replace(/plus|add/g, '+')
+                               .replace(/minus|subtract/g, '-')
+                               .replace(/times|multiply/g, '*')
+                               .replace(/divide|divided by/g, '/')
+                               .replace(/power|raised to/g, '**');
+        inputEl.innerText = transcript;
+        calculate();
+      };
+    }
+
+    // Voice output
+    function speakResult(result) {
+      const synth = window.speechSynthesis;
+      if (synth) {
+        const utterance = new SpeechSynthesisUtterance("The result is " + result);
+        synth.speak(utterance);
+      }
+    }
+
+    // Theme toggle
+    function toggleTheme() {
+      const html = document.documentElement;
+      html.classList.toggle('dark');
+      localStorage.setItem('theme', html.classList.contains('dark') ? 'dark' : 'light');
+    }
+    // Load theme
+    (function () {
+      if (localStorage.getItem('theme') === 'dark') {
+        document.documentElement.classList.add('dark');
+      }
+    })();
+  </script>
+</body>
+</html>
